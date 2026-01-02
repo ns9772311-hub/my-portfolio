@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitin Sahu | Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            color: #00FF00;
+            font-family: 'Courier New', courier, monospace;
+            overflow-x: hidden;
+            
+        }
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        .terminal-container {
+            background-color: rgba(0,0,0,0.85);
+            padding: 20px;
+            border: 2px solid #00FF00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+            z-index: 10;
+            position: relative;
+           
+        }
+
+        h1{
+            border-bottom: 1px solid #00FF00;
+            padding-bottom: 10px;
+        }
+        .status{
+            color:#fff;
+            font-style: italic;
+            margin-bottom:20px;
+
+        }
+        .lable{
+             margin-top: 20px;
+            font-weight: bold;
+        }
+        .cursor{
+            animation: blink 0.7s step-end infinite;
+        
+        }
+
+        @keyframes blink{
+            0%, 100% {
+                opacity: 1;
+            }
+            50%{
+                opacity: 0;
+            }
+        }
+            
+            ul{
+                list-style: square;
+            }
+            .contact-section{
+                margin-top: 30px;
+                border-top: 1px solid #333;
+                padding-top: 20px;
+            }
+            .terminal-input{
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid #0F0;
+                color: #0F0;
+                width: 100%;
+                margin-bottom: 15px;
+                padding: 10px;
+                outline: none;
+            }
+            .terminal-btn{
+                background: #0F0;
+                color: #000;
+                border: none;
+                padding: 10px 20px;
+                cursor:pointer;
+                font-weight: bold;
+            }
+            .terminal-btn:hover{
+                background: #fff;
+            }
+            .links a{
+                color: #0F0;
+                text-decoration: none;
+                border: 1px solid #0F0;
+                padding: 5px 10px;
+                display: inline-block;
+            }
+        
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+
+    <div class="terminal-container">
+        <h1>Welcome, Nitin sahu</h1>
+        <p class="status">Status:Web Developer @ cyber security Student</p>
+
+        <p><span class="lable">[Mission]:</span>
+        <span id="mission-text"></span>
+        <span class="cursor"></span>
+        </p>
+
+        <p class="lable">[Skill]:</p>
+        <ul>
+            <li>HTML/CSS (Responsive management)</li>
+            <li>PHP MYSQL (Database management)</li>
+            <li>Cyber Security Basics</li>
+            <li>JavaScript / Node.js / React</li>
+        </ul>
+
+        <div class="contact-section">
+            <p class="lable">Connect with me:</p>
+            <div class="links">
+            <a href="https://github.com/ns9772311-hub"></a>[Github]</a>
+            <a href="https://linkedin.com/in/nitin-sahu-2a5885399">[linkedin]</a>
+    </div>
+    </div>
+</div>
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
+        const fontSize = 16;
+        const columns = canvas.width/fontSize;
+
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix(){
+            ctx.fillStyle = "rgba(0,0,0,0.05)"
+            ctx.fillRect(0,0, canvas.width,canvas.height);
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px arial";
+
+            drops.forEach((y, i) => {
+                const text = alphabet(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+
+        const missionStr = "Shop se IT industry tak ka safar...Bridging code and security.";
+        let index = 0;
+        function typeWrite() {
+            if(index < missionStr.length){
+                document.getElementById("mission-text").innerHTML += missionStr.charAt(index);
+                index++;
+                setTimeout(typeWrite,30);
+            }
+        } 
+        
+        window.onload = function()  {
+            console.log("Page Loaded!");
+            setInterval(drawMatrix, 35);
+            typeWrite();
+        };
+
+        window .onresize = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        </script>
+</body>
+</html>
